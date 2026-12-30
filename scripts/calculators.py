@@ -14,7 +14,7 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '20261231'
+VERSION = '20270101'
 CALCS = {}
 E = lambda s: html.escape(str(s), quote=False)
 Q = lambda s: html.escape(str(s), quote=True)
@@ -344,7 +344,7 @@ calc('safety-stock', 'Safety stock and reorder point, with lead-time variation.'
 
 calc('inventory-turnover', 'Turnover, days of inventory and cash released.', [
     sel('period', 'COGS is for', [('365', 'One year'), ('182.5', 'Six months'), ('91.25', 'One quarter'), ('30.4167', 'One month')], '365'), num('cogs', 'Cost of goods sold', 960000, '$'),
-    sel('avgmode', 'Average inventory', [('avg', 'I know the average'), ('openclose', 'Use opening and closing stock')], 'avg'), num('invinv', 'Average inventory', 120000, '$', 'pos', show='avgmode=avg'),
+    sel('avgmode', 'Inventory figure', [('avg', 'I know the average'), ('openclose', 'Use opening and closing stock')], 'avg'), num('invinv', 'Average inventory', 120000, '$', 'pos', show='avgmode=avg'),
     num('opening', 'Opening inventory', 130000, '$', '', show='avgmode=openclose'), num('closing', 'Closing inventory', 110000, '$', '', show='avgmode=openclose'), num('target', 'Target turnover per year', '', 'times', 'pos', opt=True),
 ], 'Use cost, not sales value, on both sides. For seasonal stock, average the twelve month-end values.',
     'Turnover = cost of goods sold ÷ average inventory. Days of inventory = days in the period ÷ turnover.',
@@ -547,6 +547,20 @@ calc('csv-duplicate-finder', 'Find and remove duplicate rows in a CSV or Excel f
 
 
 # ---------- page writer ----------
+FILE_TOOLS = {'abc-analysis', 'csv-duplicate-finder'}  # they read whole files already
+
+
+def bulk_options():
+    """The calculator list of the bulk page, grouped as on the tools page."""
+    page = (ROOT / 'tools' / 'index.html').read_text(encoding='utf-8')
+    out = ''
+    for group, cards in re.findall(r'<h2[^>]*>([^<]*)</h2><div class="grid g3">(.*?)</div>', page, re.S):
+        items = [(s, t) for s, t in re.findall(r'href="\.\./tools/([\w-]+)/"[^>]*>.*?<h3>(.*?)</h3>', cards, re.S) if s in CALCS and s not in FILE_TOOLS]
+        if items:
+            out += f'<optgroup label="{Q(html.unescape(group))}">' + ''.join(f'<option value="{s}">{E(html.unescape(t))}</option>' for s, t in items) + '</optgroup>'
+    return out
+
+
 def form_html(slug, c, old_form):
     example = c['example'] or json.loads(html.unescape(re.search(r"data-example='([^']*)'", old_form)[1]))
     # Only keep the example values that exist as fields; the rest comes from the defaults.
@@ -555,7 +569,8 @@ def form_html(slug, c, old_form):
     example = {k: v for k, v in example.items() if k in ids}
     return (f'<form class="calc" data-slug="{slug}" data-example=\'{json.dumps(example, ensure_ascii=False)}\' novalidate><div class="fgrid">{fields}</div>'
             '<div class="form-actions"><button class="btn" type="submit">Calculate</button><button class="btn secondary example-btn" type="button">Try example</button>'
-            '<button class="btn secondary" type="button" data-reset>Reset</button><button class="btn secondary" type="button" onclick="saveCalc()">Save inputs</button></div></form>')
+            '<button class="btn secondary" type="button" data-reset>Reset</button><button class="btn secondary" type="button" onclick="saveCalc()">Save inputs</button></div>'
+            + (f'<p class="bulk-link">Many rows? <a href="../bulk-calculator/?calc={slug}">Calculate them from Excel</a></p>' if slug not in FILE_TOOLS else '') + '</form>')
 
 
 def build(slug, c, s):
@@ -582,6 +597,7 @@ def main():
         slug = page.parent.name
         old = page.read_text(encoding='utf-8')
         new = build(slug, CALCS[slug], old) if slug in CALCS else old
+        new = re.sub(r'(<!--bulk-options-->).*?(<!--/bulk-options-->)', lambda m: m[1] + bulk_options() + m[2], new, flags=re.S)
         # Short descriptions on the tool cards (tools page and "Related calculators").
         for s, c in CALCS.items():
             new = re.sub(r'(<a class="[^"]*toolcard[^"]*"[^>]*href="(?:[^"]*/)?' + s + r'/"[^>]*>(?:(?!</a>).)*?<p>).*?(</p>)', lambda m: m[1] + E(c['card']) + m[2], new, flags=re.S)
@@ -592,7 +608,7 @@ def main():
     for page in sorted(p for p in ROOT.rglob('*.html') if not {'Data', 'bo-src', 'New folder', 'bo-planning', '.git', '.claude'} & set(p.relative_to(ROOT).parts)):
         old = page.read_text(encoding='utf-8')
         new = texts.get(page, old)
-        new = re.sub(r'(assets/js/app\.js)(?:\?v=\w+)?', rf'\1?v={VERSION}', new)
+        new = re.sub(r'(assets/js/(?:app|bulk|calc)\.js)(?:\?v=\w+)?', rf'\1?v={VERSION}', new)
         new = re.sub(r'(href="[^"]*assets/css/style\.css)(?:\?v=\w+)?"', rf'\1?v={VERSION}"', new)
         if new != old:
             if page not in changed:

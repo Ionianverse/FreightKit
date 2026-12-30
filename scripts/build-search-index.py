@@ -26,6 +26,7 @@ EXTRA = {
     'tools/freight-invoice-audit/': 'invoice audit overcharge quote',
     'document-process/': 'invoice review audit quote pdf excel overcharge',
     'tools/po-exception-report/': 'purchase order eta late overdue',
+    'tools/bulk-calculator/': 'batch many rows excel csv upload mass multiple shipments',
     'tools/safety-stock/': 'reorder point rop',
     'tools/customs-duty-estimator/': 'import tax gst vat',
     'bo-planning/': 'back order backorder planning expedite',

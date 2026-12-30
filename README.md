@@ -110,6 +110,7 @@ Built and tested with a real team's daily files, about 550 to 800 back-order lin
 | **Freight invoice review** | Freight quotes compared with invoices, each difference with its source row | [freightkit.in/document-process](https://freightkit.in/document-process/) |
 | **Custom calculator builder** | Your own calculator from your inputs and formula, no code | [freightkit.in/custom-calculator](https://freightkit.in/custom-calculator/) |
 | **Custom planning systems** | Private tools like this one, built around your exports and rules | [freightkit.in/services](https://freightkit.in/services/) |
+| **Bulk calculator** | Any number calculator on a whole Excel or CSV file, row by row, in the browser | [freightkit.in/tools/bulk-calculator](https://freightkit.in/tools/bulk-calculator/) |
 | **Free calculators** | Freight, inventory, procurement and warehouse calculators | [freightkit.in/tools](https://freightkit.in/tools/) |
 
 Every page of the website, with its link: **[links folder](links/)** (also as [links.csv](links/links.csv)).

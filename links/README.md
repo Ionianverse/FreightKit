@@ -26,12 +26,13 @@ Our products and every public page of the website, with live links. Website: **[
 | **Suggest a Calculator or Service** | Suggest a FreightKit calculator, logistics workflow, spreadsheet template or feature improvement for freight and supply-chain operations. | [open](https://freightkit.in/suggest/) |
 | **Terms** | Usage terms and limitations for FreightKit calculators, templates and custom calculator tools. | [open](https://freightkit.in/terms/) |
 
-## Calculators and tools (42)
+## Calculators and tools (43)
 
 | Page | What it does | Open |
 |---|---|---|
 | **ABC Inventory Analysis** | Upload a CSV or Excel list and get ABC classes by yearly value, with your own limits and a downloadable result. | [open](https://freightkit.in/tools/abc-analysis/) |
 | **Air vs Sea Comparison** | Compare air and sea freight cost, including the value of the transit days saved, and see when air pays off. | [open](https://freightkit.in/tools/air-vs-sea/) |
+| **Bulk Calculator for Excel and CSV** | Calculate many shipments, items or quotes at once from Excel or CSV: chargeable weight, CBM, landed cost, duty, reorder points and more. | [open](https://freightkit.in/tools/bulk-calculator/) |
 | **Business Day Lead Time** | Add or subtract business days, or count them between two dates, with your weekend and holidays. | [open](https://freightkit.in/tools/business-day-lead-time/) |
 | **Cargo Insurance Estimator** | Estimate insured value and cargo insurance premium from cargo value, freight, rate and extra cover, with minimum premium and tax. | [open](https://freightkit.in/tools/cargo-insurance/) |
 | **Cartons per Pallet** | Work out cartons per layer and per pallet for standard or custom pallets, including mixed patterns, weight limit and pallets needed. | [open](https://freightkit.in/tools/cartons-per-pallet/) |
