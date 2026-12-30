@@ -1,0 +1,42 @@
+# Private host configuration and secrets
+contact-config.php
+.env
+.env.*
+!.env.example
+*.log
+
+# Local editor/OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Temporary backups / archives
+*.zip
+*.bak
+
+# Local tooling
+.claude/
+
+# Private business sample files (never commit)
+sample/
+samples/
+
+# Server password files (Hostinger directory protection)
+.htpasswd
+
+# Private source of the BO Planning System (encrypted into tools/bo-remarks/app.bundle)
+bo-src/
+
+# Key of the BO Planning tool bundle (handed out by the server after sign-in)
+bo-api/.appkey.php
+bo-api/setup-code.txt
+bo-api/mail-settings.json
+bo-api/recover-code.txt
+
+# Private Data folder: business rules, logic, file layouts and real company files (never commit)
+/Data/
+/data/
+
+# Files the user drops in for study (private, never commit)
+/New folder/
