@@ -14,7 +14,7 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '20261230'
+VERSION = '20261231'
 CALCS = {}
 E = lambda s: html.escape(str(s), quote=False)
 Q = lambda s: html.escape(str(s), quote=True)
