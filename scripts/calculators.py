@@ -17,7 +17,7 @@ import sys
 from content import GUIDE, TERMS
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '20270102'
+VERSION = '20270103'
 CALCS = {}
 E = lambda s: html.escape(str(s), quote=False)
 Q = lambda s: html.escape(str(s), quote=True)
