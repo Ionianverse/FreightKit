@@ -30,7 +30,7 @@ function fkRenderRecent(){
 let fkIndexPromise=null;
 function fkLoadIndex(){
   if(window.FK_SEARCH_INDEX)return Promise.resolve(window.FK_SEARCH_INDEX);
-  if(!fkIndexPromise)fkIndexPromise=new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=FK_BASE+'assets/js/search-index.js';s.onload=()=>resolve(window.FK_SEARCH_INDEX||[]);s.onerror=()=>{fkIndexPromise=null;reject(new Error('Search is unavailable right now.'));};document.head.appendChild(s);});
+  if(!fkIndexPromise)fkIndexPromise=new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=FK_BASE+'assets/js/search-index.js?v=20261230';s.onload=()=>resolve(window.FK_SEARCH_INDEX||[]);s.onerror=()=>{fkIndexPromise=null;reject(new Error('Search is unavailable right now.'));};document.head.appendChild(s);});
   return fkIndexPromise;
 }
 function fkEscapeRx(w){return w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}

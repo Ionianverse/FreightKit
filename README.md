@@ -130,6 +130,7 @@ scripts/       Site checks, links page, BO bundle and master builders
 
 ```bash
 python scripts/check-site.py          # links, assets and SEO tags
+python scripts/calculators.py         # rebuild calculator forms, notes and FAQs (formulas: assets/js/calc.js)
 python scripts/build-links-page.py    # refresh links/
 python scripts/build-bo-bundle.py     # rebuild the encrypted BO Planning bundle
 ```

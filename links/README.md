@@ -30,60 +30,60 @@ Our products and every public page of the website, with live links. Website: **[
 
 | Page | What it does | Open |
 |---|---|---|
-| **ABC Inventory Analysis** | Upload inventory CSV data to calculate annual consumption value, item-level ABC classifications and an exportable analysis. | [open](https://freightkit.in/tools/abc-analysis/) |
-| **Air vs Sea Comparison** | Compare air and sea freight using entered cost, transit time and optional value-of-time assumptions; results are planning estimates. | [open](https://freightkit.in/tools/air-vs-sea/) |
-| **Business Day Lead Time** | Calculate an expected date after a number of business days, with editable start date and optional weekend/holiday assumptions. | [open](https://freightkit.in/tools/business-day-lead-time/) |
-| **Cargo Insurance Estimator** | Estimate cargo insurance premium from entered insured value, premium rate and any additional declared charges. | [open](https://freightkit.in/tools/cargo-insurance/) |
-| **Cartons per Pallet** | Estimate cartons per pallet using carton dimensions, pallet dimensions, orientation and usable stack height. | [open](https://freightkit.in/tools/cartons-per-pallet/) |
-| **Cash Conversion Cycle** | Estimate the cash conversion cycle from inventory days, receivable days and payable days to understand working-capital timing. | [open](https://freightkit.in/tools/cash-conversion-cycle/) |
-| **CBM Calculator** | Calculate cubic metres (CBM) from length, width, height and carton quantity using editable dimensions and units. | [open](https://freightkit.in/tools/cbm-calculator/) |
-| **Container Load Planner** | Estimate container carton capacity from internal dimensions, carton dimensions, quantity and usable stack height. | [open](https://freightkit.in/tools/container-load/) |
-| **Container Number Validator** | Check the structure and check digit of an ISO 6346 shipping container number; this does not verify ownership or live status. | [open](https://freightkit.in/tools/container-validator/) |
-| **CSV Duplicate Finder** | Find duplicate rows or matching values in a CSV file locally in your browser, review matches and export the detected duplicates. | [open](https://freightkit.in/tools/csv-duplicate-finder/) |
+| **ABC Inventory Analysis** | Upload a CSV or Excel list and get ABC classes by yearly value, with your own limits and a downloadable result. | [open](https://freightkit.in/tools/abc-analysis/) |
+| **Air vs Sea Comparison** | Compare air and sea freight cost, including the value of the transit days saved, and see when air pays off. | [open](https://freightkit.in/tools/air-vs-sea/) |
+| **Business Day Lead Time** | Add or subtract business days, or count them between two dates, with your weekend and holidays. | [open](https://freightkit.in/tools/business-day-lead-time/) |
+| **Cargo Insurance Estimator** | Estimate insured value and cargo insurance premium from cargo value, freight, rate and extra cover, with minimum premium and tax. | [open](https://freightkit.in/tools/cargo-insurance/) |
+| **Cartons per Pallet** | Work out cartons per layer and per pallet for standard or custom pallets, including mixed patterns, weight limit and pallets needed. | [open](https://freightkit.in/tools/cartons-per-pallet/) |
+| **Cash Conversion Cycle** | Calculate the cash conversion cycle from DIO, DSO and DPO, or directly from inventory, receivables, payables and sales. | [open](https://freightkit.in/tools/cash-conversion-cycle/) |
+| **CBM Calculator** | Calculate cubic metres (CBM) and cubic feet from carton sizes in cm, mm, inches or feet, for one or many carton sizes, with container share. | [open](https://freightkit.in/tools/cbm-calculator/) |
+| **Container Load Planner** | Estimate how many cartons fit in a 20ft, 40ft, high-cube, 45ft or reefer container by space and weight, and how many containers you need. | [open](https://freightkit.in/tools/container-load/) |
+| **Container Number Validator** | Validate one or many shipping container numbers with the ISO 6346 check digit, or work out a missing check digit. | [open](https://freightkit.in/tools/container-validator/) |
+| **CSV Duplicate Finder** | Find duplicate rows in a CSV or Excel file by one or more columns, then download the list and a cleaned copy. | [open](https://freightkit.in/tools/csv-duplicate-finder/) |
 | **Custom Calculator Builder** | Build and share your own calculator with editable variables and safe formulas. | [open](https://freightkit.in/tools/custom-calculator/) |
-| **Customs Duty & Import Tax Estimator** | Estimate import duty and tax from entered customs value and rates. Actual treatment depends on destination rules and product classification. | [open](https://freightkit.in/tools/customs-duty-estimator/) |
-| **Days of Supply** | Estimate how many days current inventory can cover at the entered average daily demand rate. | [open](https://freightkit.in/tools/days-of-supply/) |
-| **Demurrage & Detention** | Estimate demurrage or detention charges from free time, chargeable days and entered daily rates. | [open](https://freightkit.in/tools/demurrage-detention/) |
-| **Early Payment Discount** | Calculate the implied annualized return from taking an early-payment discount instead of paying on the standard due date. | [open](https://freightkit.in/tools/early-payment-discount/) |
-| **EOQ Calculator** | Estimate economic order quantity from annual demand, order cost and holding cost to support inventory planning. | [open](https://freightkit.in/tools/eoq/) |
-| **Freight Class Density Guide** | Estimate a density-based LTL freight class using guideline bands. Confirm the final classification with the carrier and current rules. | [open](https://freightkit.in/tools/freight-class/) |
-| **Freight Cost per Kg / Unit** | Calculate freight cost per kilogram or unit from entered freight charges, shipment weight and quantity. | [open](https://freightkit.in/tools/freight-cost-per-kg/) |
+| **Customs Duty & Import Tax Estimator** | Estimate customs duty, surcharges, import VAT or GST and total charges, with calculation methods for India, EU, UK, UAE, USA, Canada and Au… | [open](https://freightkit.in/tools/customs-duty-estimator/) |
+| **Days of Supply** | See how many days your stock will last, the run-out date and the latest date to reorder. | [open](https://freightkit.in/tools/days-of-supply/) |
+| **Demurrage & Detention** | Estimate demurrage and detention charges with free days, flat or stepped daily rates, and separate or combined free time. | [open](https://freightkit.in/tools/demurrage-detention/) |
+| **Early Payment Discount** | Turn a payment discount such as 2/10 net 30 into a yearly return, and compare it with your cost of money. | [open](https://freightkit.in/tools/early-payment-discount/) |
+| **EOQ Calculator** | Calculate economic order quantity (EOQ), rounded to packs and supplier minimum, with yearly ordering and holding cost. | [open](https://freightkit.in/tools/eoq/) |
+| **Freight Class Density Guide** | Estimate US LTL freight class from shipment density on the current 13-step scale, in inches and pounds or centimetres and kilograms. | [open](https://freightkit.in/tools/freight-class/) |
+| **Freight Cost per Kg / Unit** | Work out freight cost per kg, lb, tonne, CBM and unit, and freight as a share of goods value. | [open](https://freightkit.in/tools/freight-cost-per-kg/) |
 | **Freight Invoice Audit** | Compare freight quote and invoice CSV files, spot unmatched and higher charge lines, and export an exception review. Files stay in your bro… | [open](https://freightkit.in/tools/freight-invoice-audit/) |
-| **GTIN / Barcode Check Digit** | Validate or calculate the check digit for supported GTIN-8, GTIN-12, GTIN-13 and GTIN-14 barcode numbers. | [open](https://freightkit.in/tools/gtin-check-digit/) |
-| **Inventory Carrying Cost** | Estimate annual inventory carrying cost using inventory value and editable holding-cost components or percentage assumptions. | [open](https://freightkit.in/tools/carrying-cost/) |
-| **Inventory Turnover & Days** | Calculate inventory turnover and days inventory on hand from cost of goods sold and average inventory value. | [open](https://freightkit.in/tools/inventory-turnover/) |
-| **Landed Cost Calculator** | Estimate landed cost per unit by combining product cost, freight, insurance, duty, taxes and other entered charges. | [open](https://freightkit.in/tools/landed-cost/) |
-| **LCL vs FCL Comparison** | Compare estimated LCL and FCL shipment costs using entered volume, rates, handling charges and other assumptions. | [open](https://freightkit.in/tools/lcl-vs-fcl/) |
-| **Logistics Unit Converter** | Convert common logistics measurements including length, weight, volume and related units for everyday operations. | [open](https://freightkit.in/tools/unit-converter/) |
-| **Make vs Buy** | Compare estimated make-versus-buy costs and calculate the quantity at which one option becomes less expensive. | [open](https://freightkit.in/tools/make-vs-buy/) |
-| **Min-Max Inventory Planner** | Estimate inventory minimum, maximum and replenishment quantities from editable demand, lead time, safety stock and order assumptions. | [open](https://freightkit.in/tools/min-max/) |
-| **MOQ Planner** | Estimate the cost and inventory impact of a supplier minimum order quantity using editable demand, unit cost and order assumptions. | [open](https://freightkit.in/tools/moq-planner/) |
-| **OTIF & Fill Rate** | Calculate on-time-in-full performance and fill rate from editable order, delivery and quantity counts. | [open](https://freightkit.in/tools/otif-fill-rate/) |
-| **Parcel DIM Weight (Courier)** | Calculate courier dimensional weight and compare it with actual weight using an editable carrier divisor. | [open](https://freightkit.in/tools/parcel-dim-weight/) |
+| **GTIN / Barcode Check Digit** | Calculate or verify the check digit of GTIN-8, UPC-A, EAN-13, GTIN-14 and SSCC-18 codes. | [open](https://freightkit.in/tools/gtin-check-digit/) |
+| **Inventory Carrying Cost** | Calculate the yearly, monthly and daily cost of holding inventory, from one rate or its parts. | [open](https://freightkit.in/tools/carrying-cost/) |
+| **Inventory Turnover & Days** | Calculate inventory turnover and days of inventory for a year, quarter or month, and the cash released at a target turnover. | [open](https://freightkit.in/tools/inventory-turnover/) |
+| **Landed Cost Calculator** | Calculate landed cost per unit from product, freight, insurance, duty, tax and other charges, with cost breakdown and target selling price. | [open](https://freightkit.in/tools/landed-cost/) |
+| **LCL vs FCL Comparison** | Compare LCL and FCL cost for your volume and weight, with break-even volume, extra charges and containers needed. | [open](https://freightkit.in/tools/lcl-vs-fcl/) |
+| **Logistics Unit Converter** | Convert weight, length, area, volume, density, pressure, speed and temperature units used in logistics, with exact factors. | [open](https://freightkit.in/tools/unit-converter/) |
+| **Make vs Buy** | Compare making and buying at your quantity, with break-even quantity and cost per unit. | [open](https://freightkit.in/tools/make-vs-buy/) |
+| **Min-Max Inventory Planner** | Set min and max stock levels from demand, lead time and safety stock, and see how much to order now. | [open](https://freightkit.in/tools/min-max/) |
+| **MOQ Planner** | See what a supplier MOQ means for months of cover, cash, holding cost and shelf life, and compare two offers. | [open](https://freightkit.in/tools/moq-planner/) |
+| **OTIF & Fill Rate** | Calculate OTIF, on-time, in-full, line fill and unit fill rate, with the gap to your target. | [open](https://freightkit.in/tools/otif-fill-rate/) |
+| **Parcel DIM Weight (Courier)** | Calculate dimensional (DIM) and billable parcel weight in cm/kg or inches/lb, with courier divisors and rounding rules. | [open](https://freightkit.in/tools/parcel-dim-weight/) |
 | **PO & Shipment Exception Report** | Combine purchase-order and shipment CSV data to prioritize overdue lines, missing ETAs, open quantities, and shipment exceptions. Files sta… | [open](https://freightkit.in/tools/po-exception-report/) |
-| **RFQ / Quote Comparison** | Compare supplier quotations using unit prices, freight allocation and other entered costs, with clear assumptions for the decision. | [open](https://freightkit.in/tools/rfq-comparison/) |
-| **Safety Stock & Reorder Point** | Estimate safety stock and reorder point from demand variability, lead time and selected service-level assumptions. | [open](https://freightkit.in/tools/safety-stock/) |
-| **Shipment CO2 Emissions Estimator** | Estimate shipment-related CO₂e from entered distance, transport mode, weight and emission factors; verify factors for formal reporting. | [open](https://freightkit.in/tools/shipment-co2/) |
-| **Shipment Consolidation Saver** | Estimate potential savings from consolidating shipments using entered shipment costs, quantities and consolidation assumptions. | [open](https://freightkit.in/tools/shipment-consolidation/) |
-| **Simple Demand Forecast** | Compare simple moving-average and exponential-smoothing demand forecasts using editable historical demand and smoothing inputs. | [open](https://freightkit.in/tools/demand-forecast/) |
-| **Supplier Scorecard** | Score supplier performance with editable criteria and weights for cost, quality, delivery and service; review the weighting before use. | [open](https://freightkit.in/tools/supplier-scorecard/) |
-| **Total Cost of Ownership** | Compare total cost of ownership using purchase price, operating costs, maintenance and other editable cost assumptions. | [open](https://freightkit.in/tools/tco/) |
-| **Transport Cost per Delivery** | Calculate transport cost per delivery from total transport spend and completed deliveries. | [open](https://freightkit.in/tools/transport-cost-per-delivery/) |
-| **Volumetric & Chargeable Weight** | Calculate shipment CBM, volumetric weight and chargeable weight using editable dimensions, quantities and carrier divisor. | [open](https://freightkit.in/tools/volumetric-weight/) |
-| **Warehouse Cost per Pallet** | Estimate warehouse storage cost per pallet using rent, operating expenses, capacity and occupancy assumptions. | [open](https://freightkit.in/tools/warehouse-cost-per-pallet/) |
-| **Warehouse Rack Capacity** | Estimate warehouse rack pallet positions from bay, beam-level and position counts with editable layout assumptions. | [open](https://freightkit.in/tools/rack-capacity/) |
+| **RFQ / Quote Comparison** | Compare two to four supplier quotes on full cost per unit: price, freight, duty, other costs, minimum order and lead time. | [open](https://freightkit.in/tools/rfq-comparison/) |
+| **Safety Stock & Reorder Point** | Calculate safety stock and reorder point for demand and lead-time variation, by service level or the maximum and average method. | [open](https://freightkit.in/tools/safety-stock/) |
+| **Shipment CO2 Emissions Estimator** | Estimate CO₂ for road, rail, sea, barge and air freight, for up to three legs, with standard or your own factors. | [open](https://freightkit.in/tools/shipment-co2/) |
+| **Shipment Consolidation Saver** | Compare separate shipments with one combined shipment, including handling, waiting cost and yearly saving. | [open](https://freightkit.in/tools/shipment-consolidation/) |
+| **Simple Demand Forecast** | Forecast demand with moving average, weighted average, exponential smoothing, trend and seasonal methods, and see which fits your history b… | [open](https://freightkit.in/tools/demand-forecast/) |
+| **Supplier Scorecard** | Score suppliers on quality, delivery, price and service with your own weights, and compare up to three side by side. | [open](https://freightkit.in/tools/supplier-scorecard/) |
+| **Total Cost of Ownership** | Calculate total cost of ownership over the full life for one or two options, with maintenance, downtime, resale, inflation and discount rat… | [open](https://freightkit.in/tools/tco/) |
+| **Transport Cost per Delivery** | Work out transport cost per delivery from fixed cost, distance, fuel and failed deliveries. | [open](https://freightkit.in/tools/transport-cost-per-delivery/) |
+| **Volumetric & Chargeable Weight** | Work out volumetric and chargeable weight for one or many carton sizes, in cm or inches, with any divisor and rounding rule. | [open](https://freightkit.in/tools/volumetric-weight/) |
+| **Warehouse Cost per Pallet** | Calculate warehouse cost per pallet position, per pallet handled and per pallet stored, and compare your own warehouse with a 3PL. | [open](https://freightkit.in/tools/warehouse-cost-per-pallet/) |
+| **Warehouse Rack Capacity** | Calculate pallet rack capacity, usable positions, bays needed for your pallets and the load on each beam level. | [open](https://freightkit.in/tools/rack-capacity/) |
 
 ## Guides (7)
 
 | Page | What it does | Open |
 |---|---|---|
-| **Freight Invoice Dispute** | A practical checklist for reviewing freight invoices, documenting discrepancies and raising a clear freight charge dispute. | [open](https://freightkit.in/guides/freight-dispute/) |
-| **How to Read a Bill of Lading** | Learn the key fields on a bill of lading, what they mean and which details to check before using shipping documents. | [open](https://freightkit.in/guides/bill-of-lading/) |
-| **Incoterms 2020 Explained** | Understand the 11 Incoterms 2020 rules, their responsibilities and how to confirm the correct rule for a shipment. | [open](https://freightkit.in/guides/incoterms-2020/) |
+| **Freight Invoice Dispute** | How to check a freight invoice, collect proof and write a dispute the carrier can approve. | [open](https://freightkit.in/guides/freight-dispute/) |
+| **How to Read a Bill of Lading** | What each field on a bill of lading means, the main types, and what to check on the draft. | [open](https://freightkit.in/guides/bill-of-lading/) |
+| **Incoterms 2020 Explained** | What each of the 11 Incoterms 2020 rules means: who pays, where the risk passes, and how to choose. | [open](https://freightkit.in/guides/incoterms-2020/) |
 | **Logistics Guides** | Read practical guides to shipping documents, Incoterms, customs delays, freight disputes, inventory stockouts and logistics operations. | [open](https://freightkit.in/guides/) |
-| **Shipment Stuck at Customs** | What to check when a shipment is held at customs, including documents, classification, valuation and broker follow-up. | [open](https://freightkit.in/guides/customs-delay/) |
-| **Shipping Documents Checklist** | Review common international shipping documents and the key details to cross-check before dispatch and customs clearance. | [open](https://freightkit.in/guides/shipping-documents/) |
-| **Stock-Out Response Plan** | A practical response plan for stockouts: confirm demand, check supply, prioritise orders and communicate recovery dates. | [open](https://freightkit.in/guides/stockout-response/) |
+| **Shipment Stuck at Customs** | What to do, step by step, when a shipment is held at customs, with a message to send to your broker. | [open](https://freightkit.in/guides/customs-delay/) |
+| **Shipping Documents Checklist** | Which documents an international shipment needs, who makes them, and what must match before dispatch. | [open](https://freightkit.in/guides/shipping-documents/) |
+| **Stock-Out Response Plan** | A clear plan for the first day of a stock-out: confirm it, protect key orders, find supply and tell customers. | [open](https://freightkit.in/guides/stockout-response/) |
 
 ---
 
