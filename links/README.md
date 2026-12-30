@@ -12,13 +12,15 @@ Our products and every public page of the website, with live links. Website: **[
 | **Custom planning systems** | Private planning tools built around your own exports and rules, like the BO Planning System. | [freightkit.in/services/](https://freightkit.in/services/) |
 | **Free calculators** | All free freight, inventory, procurement and warehouse calculators in one place. | [freightkit.in/tools/](https://freightkit.in/tools/) |
 
-## Company (9)
+## Company (11)
 
 | Page | What it does | Open |
 |---|---|---|
 | **Home** | Practical logistics calculators for freight costs, CBM, chargeable weight, container loading, inventory planning, procurement and warehouse… | [open](https://freightkit.in/) |
 | **About** | Learn about FreightKit, a practical toolkit for freight, logistics, procurement, inventory and warehouse planning. | [open](https://freightkit.in/about/) |
 | **Contact** | Contact information and support guidance for FreightKit logistics calculators, supply-chain templates and workflow tools. | [open](https://freightkit.in/contact/) |
+| **Freight and Supply Chain Glossary** | Plain-English meanings of freight, customs, inventory, purchasing and warehouse terms, with a link to the calculator that uses each one. | [open](https://freightkit.in/glossary/) |
+| **Freight and Trade Changes 2027** | What is changing in ocean, parcel and LTL freight, EU, US and India customs rules, and carbon reporting. Short notes with dates, sources an… | [open](https://freightkit.in/trends/) |
 | **FreightKit Pro** | Explore FreightKit prototype features including batch chargeable-weight calculations, reusable browser saves and custom calculators. No pai… | [open](https://freightkit.in/pro/) |
 | **Logistics & Supply Chain Solutions** | Explore practical workflow ideas for logistics reporting, procurement tracking, inventory control, freight cost audits and spreadsheet auto… | [open](https://freightkit.in/solutions/) |
 | **Pricing** | Review FreightKit free tools and proposed Pro or Business concepts. Paid plans and checkout are not currently available. | [open](https://freightkit.in/pricing/) |
@@ -54,6 +56,7 @@ Our products and every public page of the website, with live links. Website: **[
 | **Inventory Carrying Cost** | Calculate the yearly, monthly and daily cost of holding inventory, from one rate or its parts. | [open](https://freightkit.in/tools/carrying-cost/) |
 | **Inventory Turnover & Days** | Calculate inventory turnover and days of inventory for a year, quarter or month, and the cash released at a target turnover. | [open](https://freightkit.in/tools/inventory-turnover/) |
 | **Landed Cost Calculator** | Calculate landed cost per unit from product, freight, insurance, duty, tax and other charges, with cost breakdown and target selling price. | [open](https://freightkit.in/tools/landed-cost/) |
+| **Late Orders Report for Purchase Orders** | Add your open purchase orders and see late lines, missing ETAs and shipment problems, with a message for each supplier. Files stay on your… | [open](https://freightkit.in/tools/po-exception-report/) |
 | **LCL vs FCL Comparison** | Compare LCL and FCL cost for your volume and weight, with break-even volume, extra charges and containers needed. | [open](https://freightkit.in/tools/lcl-vs-fcl/) |
 | **Logistics Unit Converter** | Convert weight, length, area, volume, density, pressure, speed and temperature units used in logistics, with exact factors. | [open](https://freightkit.in/tools/unit-converter/) |
 | **Make vs Buy** | Compare making and buying at your quantity, with break-even quantity and cost per unit. | [open](https://freightkit.in/tools/make-vs-buy/) |
@@ -61,7 +64,6 @@ Our products and every public page of the website, with live links. Website: **[
 | **MOQ Planner** | See what a supplier MOQ means for months of cover, cash, holding cost and shelf life, and compare two offers. | [open](https://freightkit.in/tools/moq-planner/) |
 | **OTIF & Fill Rate** | Calculate OTIF, on-time, in-full, line fill and unit fill rate, with the gap to your target. | [open](https://freightkit.in/tools/otif-fill-rate/) |
 | **Parcel DIM Weight (Courier)** | Calculate dimensional (DIM) and billable parcel weight in cm/kg or inches/lb, with courier divisors and rounding rules. | [open](https://freightkit.in/tools/parcel-dim-weight/) |
-| **PO & Shipment Exception Report** | Combine purchase-order and shipment CSV data to prioritize overdue lines, missing ETAs, open quantities, and shipment exceptions. Files sta… | [open](https://freightkit.in/tools/po-exception-report/) |
 | **RFQ / Quote Comparison** | Compare two to four supplier quotes on full cost per unit: price, freight, duty, other costs, minimum order and lead time. | [open](https://freightkit.in/tools/rfq-comparison/) |
 | **Safety Stock & Reorder Point** | Calculate safety stock and reorder point for demand and lead-time variation, by service level or the maximum and average method. | [open](https://freightkit.in/tools/safety-stock/) |
 | **Shipment CO2 Emissions Estimator** | Estimate CO₂ for road, rail, sea, barge and air freight, for up to three legs, with standard or your own factors. | [open](https://freightkit.in/tools/shipment-co2/) |

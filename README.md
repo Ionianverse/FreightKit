@@ -108,10 +108,12 @@ Built and tested with a real team's daily files, about 550 to 800 back-order lin
 | --- | --- | --- |
 | **BO Planning System** | Daily back-order planning from your ERP reports (sign-in required) | [freightkit.in/bo-planning](https://freightkit.in/bo-planning/) |
 | **Freight invoice review** | Freight quotes compared with invoices, each difference with its source row | [freightkit.in/document-process](https://freightkit.in/document-process/) |
-| **Custom calculator builder** | Your own calculator from your inputs and formula, no code | [freightkit.in/custom-calculator](https://freightkit.in/custom-calculator/) |
+| **Calculator builder** | 24 ready templates or your own inputs and formulas, with a live preview, a share link and code for a website | [freightkit.in/custom-calculator](https://freightkit.in/custom-calculator/) |
 | **Custom planning systems** | Private tools like this one, built around your exports and rules | [freightkit.in/services](https://freightkit.in/services/) |
 | **Bulk calculator** | Any number calculator on a whole Excel or CSV file, row by row, in the browser | [freightkit.in/tools/bulk-calculator](https://freightkit.in/tools/bulk-calculator/) |
-| **Free calculators** | Freight, inventory, procurement and warehouse calculators | [freightkit.in/tools](https://freightkit.in/tools/) |
+| **Free calculators** | Freight, inventory, procurement and warehouse calculators with live results, charts, examples and definitions | [freightkit.in/tools](https://freightkit.in/tools/) |
+| **Glossary** | 109 freight, customs and stock terms in simple English | [freightkit.in/glossary](https://freightkit.in/glossary/) |
+| **What is changing** | Freight prices, customs and carbon rules with dates and sources | [freightkit.in/trends](https://freightkit.in/trends/) |
 
 Every page of the website, with its link: **[links folder](links/)** (also as [links.csv](links/links.csv)).
 
@@ -131,7 +133,7 @@ scripts/       Site checks, links page, BO bundle and master builders
 
 ```bash
 python scripts/check-site.py          # links, assets and SEO tags
-python scripts/calculators.py         # rebuild calculator forms, notes and FAQs (formulas: assets/js/calc.js)
+python scripts/calculators.py         # rebuild calculator pages and the glossary (texts and examples: scripts/content.py, formulas: assets/js/calc.js, charts: assets/js/calc-view.js)
 python scripts/build-links-page.py    # refresh links/
 python scripts/build-bo-bundle.py     # rebuild the encrypted BO Planning bundle
 ```

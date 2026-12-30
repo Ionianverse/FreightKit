@@ -4,7 +4,8 @@
     python scripts/calculators.py            rewrite tools/<slug>/index.html from this file
     python scripts/calculators.py --check    only report pages that are out of date
 
-The formulas themselves are in assets/js/calc.js (same slug, same field ids).
+The formulas themselves are in assets/js/calc.js (same slug, same field ids), charts in assets/js/calc-view.js.
+Definitions, examples and reading help are in scripts/content.py; the glossary page is written from it too.
 Keep existing field ids and defaults: saved inputs and share links depend on them.
 """
 from pathlib import Path
@@ -13,8 +14,10 @@ import json
 import re
 import sys
 
+from content import GUIDE, TERMS
+
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '20270101'
+VERSION = '20270102'
 CALCS = {}
 E = lambda s: html.escape(str(s), quote=False)
 Q = lambda s: html.escape(str(s), quote=True)
@@ -568,16 +571,52 @@ def form_html(slug, c, old_form):
     ids = set(re.findall(r' id="([^"]+)"', fields))
     example = {k: v for k, v in example.items() if k in ids}
     return (f'<form class="calc" data-slug="{slug}" data-example=\'{json.dumps(example, ensure_ascii=False)}\' novalidate><div class="fgrid">{fields}</div>'
-            '<div class="form-actions"><button class="btn" type="submit">Calculate</button><button class="btn secondary example-btn" type="button">Try example</button>'
-            '<button class="btn secondary" type="button" data-reset>Reset</button><button class="btn secondary" type="button" onclick="saveCalc()">Save inputs</button></div>'
+            '<div class="form-actions"><button class="btn" type="submit">Calculate</button>'
+            + ('<button class="btn secondary example-btn" type="button">Try example</button>' if slug in FILE_TOOLS else '')
+            + '<button class="btn secondary" type="button" data-more-options hidden>More options</button><button class="btn secondary" type="button" data-reset>Reset</button><button class="btn secondary" type="button" onclick="saveCalc()">Save inputs</button></div>'
             + (f'<p class="bulk-link">Many rows? <a href="../bulk-calculator/?calc={slug}">Calculate them from Excel</a></p>' if slug not in FILE_TOOLS else '') + '</form>')
 
 
+# Further reading under the definitions: (address from tools/<slug>/, text)
+G, T = '../../guides/', '../../trends/'
+LEARN = {
+    'volumetric-weight': [(T + '#parcel', '2027 courier price changes')], 'parcel-dim-weight': [(T + '#parcel', '2027 courier price changes')],
+    'freight-class': [(T + '#nmfc', 'The new US freight class rules')], 'demurrage-detention': [(G + 'customs-delay/', 'Shipment stuck at customs: what to do')],
+    'landed-cost': [(G + 'incoterms-2020/', 'Incoterms 2020 explained'), (T + '#customs', 'Customs changes to know')],
+    'customs-duty-estimator': [(T + '#customs', 'Customs changes to know'), (G + 'shipping-documents/', 'Shipping documents checklist')],
+    'air-vs-sea': [(T + '#ocean', 'Sea freight: prices and routes')], 'lcl-vs-fcl': [(T + '#ocean', 'Sea freight: prices and routes')],
+    'cargo-insurance': [(G + 'incoterms-2020/', 'Incoterms 2020: who insures')], 'safety-stock': [(G + 'stockout-response/', 'Stock-out response plan')],
+    'days-of-supply': [(G + 'stockout-response/', 'Stock-out response plan')], 'freight-cost-per-kg': [(G + 'freight-dispute/', 'How to dispute a freight invoice')],
+    'rfq-comparison': [(G + 'incoterms-2020/', 'Incoterms 2020 explained')], 'shipment-co2': [(T + '#carbon', 'Carbon rules for importers')],
+    'container-validator': [(G + 'bill-of-lading/', 'How to read a bill of lading')], 'container-load': [(T + '#ocean', 'Sea freight: prices and routes')],
+}
+
+
+def terms_html(keys, base):
+    return '<dl class="terms">' + ''.join(f'<div><dt><a href="{base}#{k}">{E(TERMS[k][0])}</a></dt><dd>{E(TERMS[k][2])}</dd></div>' for k in keys) + '</dl>'
+
+
+def tool_html(slug, c, old_form):
+    """Everything between the page heading and "Related calculators"."""
+    g, li = GUIDE[slug], lambda items: '<ul>' + ''.join(f'<li>{E(x)}</li>' for x in items) + '</ul>'
+    cards = ''.join(f'<button type="button" class="ex-card example-btn" aria-pressed="false" data-ex=\'{html.escape(json.dumps(v, ensure_ascii=False), quote=False).replace(chr(39), "&#39;")}\'><strong>{E(t)}</strong><span>{E(d)}</span></button>' for t, d, v in g['ex'])
+    learn = ''.join(f'<li><a href="{u}">{E(t)}</a></li>' for u, t in LEARN.get(slug, [])) + '<li><a href="../../glossary/">All terms in the glossary</a></li>'
+    live = slug not in FILE_TOOLS
+    return ('<!--tool-->' + (f'<div class="ex-row"><h2>Start with an example</h2><div class="ex-cards">{cards}</div></div>' if cards else '')
+            + f'<div class="tool{"" if live else " tool-file"}"><div class="tool-in"><h2 class="tool-h"><span>1</span>Your numbers</h2>{form_html(slug, c, old_form)}</div>'
+            + '<aside class="tool-out" aria-label="Result"><div class="tool-stick"><h2 class="tool-h"><span>2</span>Result' + (' <small>updates as you type</small>' if live else '') + '</h2><div class="result" id="result" style="display:none"></div></div></aside>'
+            + '<div class="tool-more">' + ('<div class="card" id="kept" hidden></div><div class="card" id="whatif" hidden></div><div class="card" id="result-table" hidden></div>' if live else '')
+            + f'<div class="steps" id="steps" style="display:none"></div><div id="savedlist"></div></div></div>'
+            + f'<div class="tool-guide"><h2>Understand it</h2><div class="grid g3"><div class="card"><h3>When to use it</h3><p>{E(g["use"])}</p></div><div class="card"><h3>How to read the result</h3>{li(g["read"])}</div><div class="card"><h3>Common mistakes</h3>{li(g["avoid"])}</div></div>'
+            + f'<div class="note"><strong>Note:</strong> {E(c["note"])}</div>'
+            + f'<h2>Words used here</h2>{terms_html(g["terms"], "../../glossary/")}'
+            + f'<div class="grid g2 tool-last"><div class="card"><h3>Formula</h3><p>{E(c["formula"])}</p></div><div class="card"><h3>Learn more</h3><ul>{learn}</ul></div></div>'
+            + '<h2>Questions</h2><div class="faq">' + ''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in c['faqs']) + '</div></div>'
+            + '<p style="margin-top:20px"><a href="../../tools/">&larr; All tools</a> | <a href="../../suggest/">Suggest a change</a></p><!--/tool-->')
+
+
 def build(slug, c, s):
-    s = re.sub(r'<form class="calc".*?</form>', lambda m: form_html(slug, c, m[0]), s, count=1, flags=re.S)
-    s = re.sub(r'<div class="note"><strong>[^<]*</strong>.*?</div>', lambda m: f'<div class="note"><strong>Note:</strong> {E(c["note"])}</div>', s, count=1, flags=re.S)
-    s = re.sub(r'(<h[23]>Formula</h[23]><p>).*?(</p>)', lambda m: m[1] + E(c['formula']) + m[2], s, count=1, flags=re.S)
-    s = re.sub(r'(<div class="faq">).*?(</div>)', lambda m: m[1] + ''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in c['faqs']) + m[2], s, count=1, flags=re.S)
+    s = re.sub(r'(?:<!--tool-->|<div style="margin-top:24px"><form class="calc").*?(?:<!--/tool-->|</p></div>)(?=</div></section><section class="related">)', lambda m: tool_html(slug, c, m[0]), s, count=1, flags=re.S)
     faq = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in c['faqs']]}
     s = re.sub(r'<script type="application/ld\+json">\{"@context": "https://schema.org", "@type": "FAQPage".*?</script>', lambda m: '<script type="application/ld+json">' + json.dumps(faq, ensure_ascii=False) + '</script>', s, count=1, flags=re.S)
     if c['desc']:
@@ -585,16 +624,45 @@ def build(slug, c, s):
         for a, b in ((Q(old), Q(c['desc'])), (E(old), E(c['desc'])), (json.dumps(old, ensure_ascii=False)[1:-1], c['desc']), (json.dumps(old)[1:-1], c['desc'])):
             s = s.replace(a, b)
         s = re.sub(r'<p class="lead">.*?</p>', f'<p class="lead">{E(c["desc"])}</p>', s, count=1, flags=re.S)
-    s = re.sub(r'(?:<script src="\.\./\.\./assets/js/calc\.js[^"]*"></script>)?(<script src="\.\./\.\./assets/js/app\.js)', lambda m: f'<script src="../../assets/js/calc.js?v={VERSION}"></script>' + m[1], s, count=1)
+    s = re.sub(r'(?:<script src="\.\./\.\./assets/js/calc(?:-view)?\.js[^"]*"></script>)*(<script src="\.\./\.\./assets/js/app\.js)', lambda m: f'<script src="../../assets/js/calc.js?v={VERSION}"></script><script src="../../assets/js/calc-view.js?v={VERSION}"></script>' + m[1], s, count=1)
     return s
 
 
+def glossary(s):
+    groups = {}
+    for k, (name, group, _) in TERMS.items():
+        groups.setdefault(group, []).append(k)
+    tool = {}
+    for slug, g in GUIDE.items():
+        for k in g['terms']:
+            tool.setdefault(k, slug)
+    out = ''
+    for g, keys in groups.items():
+        out += f'<section class="gl-group"><h2>{E(g)}</h2><dl class="terms">' + ''.join(
+            f'<div id="{k}"><dt>{E(TERMS[k][0])}</dt><dd>{E(TERMS[k][2])}' + (f' <a href="../tools/{tool[k]}/">{E(NAMES[tool[k]])}</a>' if k in tool else '') + '</dd></div>'
+            for k in sorted(keys, key=lambda k: TERMS[k][0].lower())) + '</dl></section>'
+    data = {'@context': 'https://schema.org', '@type': 'DefinedTermSet', 'name': 'FreightKit glossary', 'url': 'https://freightkit.in/glossary/',
+            'hasDefinedTerm': [{'@type': 'DefinedTerm', 'name': n, 'description': d, 'url': f'https://freightkit.in/glossary/#{k}'} for k, (n, _, d) in TERMS.items()]}
+    s = re.sub(r'<!--terms-->.*?<!--/terms-->', lambda m: '<!--terms-->' + out + '<!--/terms-->', s, flags=re.S)
+    s = re.sub(r'(<b id="gl-count">).*?(</b>)', lambda m: m[1] + str(len(TERMS)) + m[2], s)
+    return re.sub(r'(<script type="application/ld\+json" id="gl-data">).*?(</script>)', lambda m: m[1] + json.dumps(data, ensure_ascii=False) + m[2], s, flags=re.S)
+
+
+NAMES = {}
+PO_TERMS = 'eta lead-time otif moq incoterms safety-stock'.split()
+CHARGES = 'base-freight fuel-surcharge thc documentation-fee peak-season demurrage detention accessorial'.split()
+
+
 def main():
+    for slug in CALCS:
+        NAMES[slug] = html.unescape(re.search(r'<h1>(.*?)</h1>', (ROOT / 'tools' / slug / 'index.html').read_text(encoding='utf-8'))[1])
     check = '--check' in sys.argv
     changed = []
     texts = {}
     for page in sorted(ROOT.glob('tools/**/index.html')):
         slug = page.parent.name
+        if slug == 'freight-invoice-audit':  # copied from Document Review below
+            continue
         old = page.read_text(encoding='utf-8')
         new = build(slug, CALCS[slug], old) if slug in CALCS else old
         new = re.sub(r'(<!--bulk-options-->).*?(<!--/bulk-options-->)', lambda m: m[1] + bulk_options() + m[2], new, flags=re.S)
@@ -608,7 +676,16 @@ def main():
     for page in sorted(p for p in ROOT.rglob('*.html') if not {'Data', 'bo-src', 'New folder', 'bo-planning', '.git', '.claude'} & set(p.relative_to(ROOT).parts)):
         old = page.read_text(encoding='utf-8')
         new = texts.get(page, old)
-        new = re.sub(r'(assets/js/(?:app|bulk|calc)\.js)(?:\?v=\w+)?', rf'\1?v={VERSION}', new)
+        if page.parent.name == 'glossary':
+            new = glossary(new)
+        new = re.sub(r'<!--charges-->.*?<!--/charges-->', lambda m: '<!--charges-->' + terms_html(CHARGES, '../glossary/') + '<!--/charges-->', new, flags=re.S)
+        new = re.sub(r'<!--po-terms-->.*?<!--/po-terms-->', lambda m: '<!--po-terms-->' + terms_html(PO_TERMS, '../../glossary/') + '<!--/po-terms-->', new, flags=re.S)
+        if page.parent.name == 'freight-invoice-audit':  # same check as Document Review, kept at its old address
+            src = (ROOT / 'document-process/index.html').read_text(encoding='utf-8')
+            part = src[src.index('<span class="badge">Document review'):src.index('</div></section></main>')]
+            part = re.sub(r'<!--/?charges-->', '', part).replace('../', '@@').replace('@@tools/', '../').replace('@@', '../../')
+            new = re.sub(r'(<nav class="breadcrumbs".*?</nav>).*?(</div></section></main>)', lambda m: m[1] + part + m[2], new, count=1, flags=re.S)
+        new = re.sub(r'(assets/js/(?:app|bulk|calc|calc-view|builder|builder-core|workflows|document-process-v4)\.js)(?:\?v=\w+)?', rf'\1?v={VERSION}', new)
         new = re.sub(r'(href="[^"]*assets/css/style\.css)(?:\?v=\w+)?"', rf'\1?v={VERSION}"', new)
         if new != old:
             if page not in changed:

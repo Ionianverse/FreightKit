@@ -40,12 +40,12 @@ function sizeLines(text,label,unit,weightUnit){
 
 /* Best number of a×b cartons on an L×W floor: straight, rotated, or two blocks (part straight, part rotated). */
 function layer(L,W,a,b){
-  let best={n:fl(L/a)*fl(W/b),text:'All cartons the same way (length along length)',s:0,r:0};best.s=best.n;
-  const put=(s,r)=>{if(s+r>best.n)best={n:s+r,s,r,text:s&&r?'Mixed: '+s+' straight + '+r+' turned':(r?'All cartons turned 90°':'All cartons the same way (length along length)')};};
-  put(0,fl(L/b)*fl(W/a));
+  let best={n:fl(L/a)*fl(W/b),text:'All cartons the same way (length along length)',s:0,r:0,cut:'',i:0};best.s=best.n;
+  const put=(s,r,cut,i)=>{if(s+r>best.n)best={n:s+r,s,r,cut,i,text:s&&r?'Mixed: '+s+' straight + '+r+' turned':(r?'All cartons turned 90°':'All cartons the same way (length along length)')};};
+  put(0,fl(L/b)*fl(W/a),'x',0);
   const cap=20000;
-  for(let i=0,m=Math.min(cap,fl(L/a));i<=m;i++)put(i*fl(W/b),fl((L-i*a)/b)*fl(W/a));
-  for(let j=0,m=Math.min(cap,fl(W/b));j<=m;j++)put(j*fl(L/a),fl((W-j*b)/a)*fl(L/b));
+  for(let i=0,m=Math.min(cap,fl(L/a));i<=m;i++)put(i*fl(W/b),fl((L-i*a)/b)*fl(W/a),'x',i);
+  for(let j=0,m=Math.min(cap,fl(W/b));j<=m;j++)put(j*fl(L/a),fl((W-j*b)/a)*fl(L/b),'y',j);
   return best;
 }
 
@@ -127,13 +127,13 @@ function boxDims(v){
 C['container-load']=v=>{
   const b=boxDims(v), l=cm(v.cl,v.dimunit), w=cm(v.cw,v.dimunit), h=cm(v.ch,v.dimunit), H=has(v.maxh)?Math.min(cm(v.maxh,v.dimunit),b[2]):b[2];
   const ways=v.tilt==='any'?[[l,w,h,'Upright'],[l,h,w,'On its long side'],[w,h,l,'On its end']]:[[l,w,h,'Upright']];
-  let best=null;for(const [a,c,z,name] of ways){const lay=layer(b[0],b[1],a,c),layers=fl(H/z),n=lay.n*layers;if(!best||n>best.n)best={n,lay,layers,name,z};}
+  let best=null;for(const [a,c,z,name] of ways){const lay=layer(b[0],b[1],a,c),layers=fl(H/z),n=lay.n*layers;if(!best||n>best.n)best={n,lay,layers,name,z,a,c};}
   const each=has(v.wteach)?kg(v.wteach,v.wtunit):NaN, pay=has(v.payload)?kg(v.payload,v.wtunit):b[3];
   const byWeight=has(each)&&each>0&&has(pay)?fl(pay/each):Infinity, total=Math.min(best.n,byWeight), box=b[0]*b[1]*b[2]/1e6, load=total*l*w*h/1e6;
   const rows=[['Cartons that fit',N(total),'main'],['Limited by',byWeight<best.n?'Weight ('+N(best.n)+' would fit by space)':'Space'],['Cartons per layer',N(best.lay.n)],['Layers',N(best.layers)],['Layout',best.lay.text],['Carton position',best.name],['Cargo volume',X(load,2)+' CBM'],['Space used',P(load/box*100)]];
   if(has(each))rows.push(['Cargo weight',wt(total*each)]);
   if(has(v.need)&&v.need>0){const c=total?ce(v.need/total):NaN;rows.push(['Containers for '+N(v.need)+' cartons',total?N(c):'Carton does not fit']);if(total)rows.push(['Cartons in the last container',N(v.need-(c-1)*total)]);}
-  return {rows,warn:best.n===0?'This carton does not fit in the space with the choices above.':'',
+  return {rows,draw:{...best.lay,L:b[0],W:b[1],a:best.a,b:best.c},warn:best.n===0?'This carton does not fit in the space with the choices above.':'',
     steps:['Inside size used: '+N(b[0],1)+' × '+N(b[1],1)+' × '+N(b[2],1)+' cm ('+b[4]+', approximate).','Floor plan: '+best.lay.text+' = '+N(best.lay.n)+' cartons per layer.','Layers = '+N(H,1)+' cm usable height ÷ '+N(best.z,1)+' cm = '+best.layers+' full layers.','By space: '+N(best.lay.n)+' × '+best.layers+' = '+N(best.n)+'.'].concat(has(each)&&has(pay)?['By weight: '+N(pay,0)+' kg ÷ '+N(each,2)+' kg = '+N(byWeight)+'. The lower number is used.']:['No carton weight entered, so the weight limit was not checked.'])};
 };
 C['cartons-per-pallet']=v=>{
@@ -145,7 +145,7 @@ C['cartons-per-pallet']=v=>{
   if(has(each)||has(limit))rows.push(['Limited by',byWeight<space?'Weight ('+N(space)+' would fit by space)':'Space']);
   if(has(each))rows.push(['Pallet gross weight',wt(total*each+tare)]);
   if(has(v.need)&&v.need>0){const p=total?ce(v.need/total):NaN;rows.push(['Pallets for '+N(v.need)+' cartons',total?N(p):'Carton does not fit']);if(total)rows.push(['Cartons on the last pallet',N(v.need-(p-1)*total)]);}
-  return {rows,warn:space===0?'This carton does not fit on the pallet with the sizes above.':'',
+  return {rows,draw:{...lay,L,W,a:l,b:w},warn:space===0?'This carton does not fit on the pallet with the sizes above.':'',
     steps:['Loading area = '+N(L/CM[u],1)+' × '+N(W/CM[u],1)+' '+u+(over?' including overhang':'')+'.','Best layer: '+lay.text+' = '+N(lay.n)+' cartons.','Height for cartons = '+N(v.maxh,1)+' − '+N(v.palletheight,1)+' = '+N(room/CM[u],1)+' '+u+' → '+layers+' full layers.','By space: '+N(lay.n)+' × '+layers+' = '+N(space)+'.'].concat(isFinite(byWeight)?['By weight: '+N(limit,0)+' kg ÷ '+N(each,2)+' kg = '+N(byWeight)+'. The lower number is used.']:[])};
 };
 const CLASSES=[[50,50],[35,55],[30,60],[22.5,65],[15,70],[12,85],[10,92.5],[8,100],[6,125],[4,175],[2,250],[1,300],[0,400]];
@@ -450,5 +450,5 @@ C['container-validator']=v=>{
 };
 
 window.CALC=C;
-window.FK_CALC={CURRENCIES,setCurrency:c=>{cur=CURRENCIES[c]||CURRENCIES.USD;},familyOf};
+window.FK_CALC={CURRENCIES,money:M,num:N,setCurrency:c=>{cur=CURRENCIES[c]||CURRENCIES.USD;},familyOf};
 })();

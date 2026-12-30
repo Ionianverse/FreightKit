@@ -15,8 +15,8 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'assets' / 'js' / 'search-index.js'
 PRIVATE = {'.git', 'docs', 'bo-src', 'sample', 'samples', '.claude', 'downloads', 'assets', 'scripts'}
 SKIP = {'404.html', 'contact-success/index.html', 'embed/index.html', 'tools/custom-calculator/index.html', 'tools/bo-remarks/index.html'}
-ROOT_TOOLS = {'document-process/', 'bo-planning/', 'custom-calculator/'}  # the page itself is the tool
-KIND = [('tools/', 'Tool'), ('guides/', 'Guide'), ('document-process/', 'Workflow'), ('bo-planning/', 'Private tool'), ('custom-calculator/', 'Tool')]
+ROOT_TOOLS = {'glossary/', 'trends/', 'document-process/', 'bo-planning/', 'custom-calculator/'}  # the page itself is the tool
+KIND = [('tools/', 'Tool'), ('guides/', 'Guide'), ('glossary/', 'Guide'), ('trends/', 'Guide'), ('document-process/', 'Workflow'), ('bo-planning/', 'Private tool'), ('custom-calculator/', 'Tool')]
 # Clearer names in search for pages whose title is generic.
 TITLES = {'document-process/': 'Freight Invoice Review (Document Review)'}
 # Extra words people search for that are not always in the title or description.
@@ -30,7 +30,9 @@ EXTRA = {
     'tools/safety-stock/': 'reorder point rop',
     'tools/customs-duty-estimator/': 'import tax gst vat',
     'bo-planning/': 'back order backorder planning expedite',
-    'services/': 'custom tool automation spreadsheet excel consulting build',
+    'glossary/': 'definition meaning terms dictionary words',
+    'trends/': 'news 2027 tariff gri rate increase cbam de minimis suez eway bill nmfc',
+    'services/': 'freight bill check open order follow-up custom tool automation spreadsheet excel consulting build',
 }
 
 
