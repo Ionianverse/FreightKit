@@ -39,7 +39,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "bo-src"
 OUT = ROOT / "bo-planning" / "app.bundle"
 KEY_PHP = ROOT / "bo-api" / ".appkey.php"
-SCRIPTS = ["rules-default.js", "master-default.js", "usmap.js", "engine.js", "planning.js", "app.js"]
+SCRIPTS = ["rules-default.js", "master-default.js", "usmap.js", "engine.js", "domestic.js", "planning.js", "app.js"]
 ITERATIONS = 600_000
 
 
